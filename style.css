@@ -1,0 +1,213 @@
+/* Temel Ayarlar ve Font */
+body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fdfdfd;
+    color: #333;
+    transition: background-color 0.3s;
+}
+
+/* Dil Seçim Ekranı (Modal) */
+#lang-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+#lang-modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: scale(1);
+    transition: transform 0.3s;
+}
+
+#lang-modal.hidden .modal-content {
+    transform: scale(0.9);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    font-size: 1.8em;
+    color: #d9534f; /* Ana renk */
+}
+
+.modal-content p {
+    font-size: 1.1em;
+    margin-bottom: 25px;
+}
+
+.lang-buttons button {
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.lang-buttons button:hover {
+    background-color: #c9302c;
+    transform: translateY(-2px);
+}
+
+/* Menü Başlığı */
+.menu-header {
+    text-align: center;
+    padding: 20px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.menu-header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    color: #d9534f;
+}
+
+/* Menü Konteyneri */
+.menu-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+/* Kategori Başlığı */
+.category-title {
+    font-size: 2em;
+    color: #333;
+    border-bottom: 3px solid #d9534f;
+    padding-bottom: 10px;
+    margin-top: 40px;
+}
+
+.category-note {
+    font-style: italic;
+    color: #777;
+    margin-top: -10px;
+}
+
+/* Menü Öğesi */
+.menu-item {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.menu-item:hover {
+    transform: scale(1.02);
+}
+
+.menu-item img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover; /* Resimlerin ezilmesini engeller */
+}
+
+.item-details {
+    flex-grow: 1;
+    padding: 15px 20px;
+}
+
+.item-title {
+    margin: 0 0 5px 0;
+    font-size: 1.3em;
+    font-weight: 700;
+}
+
+.item-description {
+    margin: 0;
+    font-size: 0.95em;
+    color: #666;
+    line-height: 1.4;
+}
+
+.item-price {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: #d9534f;
+    padding: 20px;
+    white-space: nowrap;
+}
+
+/* Mobil Cihazlar İçin Ayar */
+@media (max-width: 600px) {
+    .menu-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .menu-item img {
+        width: 100%;
+        height: 180px;
+    }
+    .item-details {
+        padding-bottom: 0;
+    }
+    .item-price {
+        text-align: right;
+        padding-top: 10px;
+    }
+}
+
+
+/* *** DİL GÖSTERME MANTIĞI *** */
+
+/* 1. Kural: Önce tüm dilleri gizle */
+.menu-container span {
+    display: none;
+}
+
+/* 2. Kural: Her zaman Türkçe'yi göster (istediğiniz gibi) */
+.menu-container .lang-tr {
+    display: block; /* Veya inline, duruma göre */
+}
+
+/* 3. Kural: Eğer seçilen dil EN, DE, veya JA ise, onu da göster */
+body.lang-en .menu-container .lang-en,
+body.lang-de .menu-container .lang-de,
+body.lang-ja .menu-container .lang-ja {
+    display: block; /* Veya inline */
+}
+
+/* 4. Kural: Eğer seçilen dil Türkçe ise, diğerlerini GÖSTERME (sadece Türkçe kalsın) */
+body.lang-tr .menu-container .lang-en,
+body.lang-tr .menu-container .lang-de,
+body.lang-tr .menu-container .lang-ja {
+    display: none;
+}
+
+/* Dillerin alt alta değil yan yana görünmesi için (isteğe bağlı) */
+/*
+.item-title span {
+    display: inline-block;
+    margin-right: 5px;
+}
+*/

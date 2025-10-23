@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jùn Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="lang-tr"> <div id="lang-modal">
+        <div class="modal-content">
+            <h2>Hoş Geldiniz / Welcome</h2>
+            <p>Lütfen bir dil seçin / Please select a language</p>
+            <div class="lang-buttons">
+                <button onclick="setLanguage('tr')">Türkçe</button>
+                <button onclick="setLanguage('en')">English</button>
+                <button onclick="setLanguage('de')">Deutsch</button>
+                <button onclick="setLanguage('ja')">日本語</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="menu-header">
+        <h1>Jùn Menu</h1>
+    </header>
+
+    <main class="menu-container">
+
+        <section id="soups" class="menu-category">
+            <h2 class="category-title">
+                <span class="lang-tr">ÇORBALAR</span>
+                <span class="lang-en">SOUPS</span>
+                <span class="lang-de">SUPPEN</span>
+                <span class="lang-ja">スープ</span>
+            </h2>
+
+            <div class="menu-item">
+                <img src="img/hot-and-sour-soup.jpg" alt="Acılı Ekşili Çorba">
+                <div class="item-details">
+                    <h3 class="item-title">
+                        <span class="lang-tr">Acılı Ekşili Çorba</span>
+                        <span class="lang-en">Hot and Sour Soup</span>
+                        <span class="lang-de">Sauer-Scharf-Suppe</span>
+                        <span class="lang-ja">酸辣湯</span>
+                    </h3>
+                    <p class="item-description">
+                        <span class="lang-tr">(Siyah mantar, Havuç, Yumurta)</span>
+                        <span class="lang-en">(Black Fungus, Carrot, Egg)</span>
+                        <span class="lang-de">(Schwarzpilz, Karotte, Ei)</span>
+                        <span class="lang-ja">(黒キクラゲ、人参、卵)</span>
+                    </p>
+                </div>
+                <div class="item-price">250 TL</div>
+            </div>
+
+            <div class="menu-item">
+                <img src="img/wonton-soup.jpg" alt="Wonton Çorbası">
+                <div class="item-details">
+                    <h3 class="item-title">
+                        <span class="lang-tr">Wonton Çorbası</span>
+                        <span class="lang-en">Wontons Soup</span>
+                        <span class="lang-de">Wan-Tan-Suppe</span>
+                        <span class="lang-ja">ワンタンスープ</span>
+                    </h3>
+                    <p class="item-description">
+                        <span class="lang-tr">(Etli wonton, Marul, Taze soğan)</span>
+                        <span class="lang-en">(Meat Wonton, Lettuce, Green Onion)</span>
+                        <span class="lang-de">(Fleisch-Wan-Tan, Salat, Frühlingszwiebel)</span>
+                        <span class="lang-ja">(肉ワンタン、レタス、ネギ)</span>
+                    </p>
+                </div>
+                <div class="item-price">390 TL</div> </div>
+        </section>
+        
+        <section id="chicken" class="menu-category">
+            <h2 class="category-title">
+                <span class="lang-tr">TAVUK YEMEKLERİ</span>
+                <span class="lang-en">CHICKEN</span>
+                <span class="lang-de">HÄHNCHENGERICHTE</span>
+                <span class="lang-ja">鶏肉料理</span>
+            </h2>
+            <p class="category-note">
+                <span class="lang-tr">(Tüm tavuk yemekleri soya sosu içerir)</span>
+                <span class="lang-en">(All chicken contains soy sauce)</span>
+                <span class="lang-de">(Alle Hähnchengerichte enthalten Sojasauce)</span>
+                <span class="lang-ja">(すべての鶏肉料理には醤油が含まれています)</span>
+            </p>
+
+            <div class="menu-item">
+                <img src="img/kung-pao-chicken.jpg" alt="Kung Pao Tavuk">
+                <div class="item-details">
+                    <h3 class="item-title">
+                        <span class="lang-tr">Kung Pao Tavuk</span>
+                        <span class="lang-en">Kung Pao</span>
+                        <span class="lang-de">Kung Pao Hähnchen</span>
+                        <span class="lang-ja">宮保鶏丁</span>
+                    </h3>
+                    <p class="item-description">
+                        <span class="lang-tr">(Taze soğan, Tayland acı biberi, Yer fıstığı)</span>
+                        <span class="lang-en">(Green Onion, Thai Chili, Peanuts)</span>
+                        <span class="lang-de">(Frühlingszwiebel, Thai-Chili, Erdnüsse)</span>
+                        <span class="lang-ja">(ネギ、タイチリ、ピーナッツ)</span>
+                    </p>
+                </div>
+                <div class="item-price">400 TL</div>
+            </div>
+            
+            <div class="menu-item">
+                <img src="img/sweet-sour-chicken.jpg" alt="Tatlı Ekşi Soslu Tavuk">
+                <div class="item-details">
+                    <h3 class="item-title">
+                        <span class="lang-tr">Tatlı Ekşi Soslu Tavuk</span>
+                        <span class="lang-en">Sweet and Sour</span>
+                        <span class="lang-de">Hähnchen Süß-Sauer</span>
+                        <span class="lang-ja">甘酢鶏</span>
+                    </h3>
+                    <p class="item-description">
+                        <span class="lang-tr">(Soğan, Kırmızı biber, Sarımsak)</span>
+                        <span class="lang-en">(Onion, Red Pepper, Garlic)</span>
+                        <span class="lang-de">(Zwiebel, Rote Paprika, Knoblauch)</span>
+                        <span class="lang-ja">(玉ねぎ、赤ピーマン、ニンニク)</span>
+                    </p>
+                </div>
+                <div class="item-price">400 TL</div>
+            </div>
+            
+            </section>
+
+        <section id="noodles" class="menu-category">
+            <h2 class="category-title">
+                <span class="lang-tr">ERİŞTELER</span>
+                <span class="lang-en">NOODLES</span>
+                <span class="lang-de">NUDELN</span>
+                <span class="lang-ja">麺類</span>
+            </h2>
+
+            <div class="menu-item">
+                <img src="img/special-noodles.jpg" alt="Özel Soslu Erişte">
+                <div class="item-details">
+                    <h3 class="item-title">
+                        <span class="lang-tr">Özel Soslu Erişte</span>
+                        <span class="lang-en">Noodles with Special Sauce</span>
+                        <span class="lang-de">Nudeln mit Spezialsoße</span>
+                        <span class="lang-ja">特製ソース麺</span>
+                    </h3>
+                    <p class="item-description">
+                        <span class="lang-tr">(Sarımsak, Taze soğan)</span>
+                        <span class="lang-en">(Garlic, Green Onion)</span>
+                        <span class="lang-de">(Knoblauch, Frühlingszwiebel)</span>
+                        <span class="lang-ja">(ニンニク、ネギ)</span>
+                    </p>
+                </div>
+                <div class="item-price">250 TL</div>
+            </div>
+            
+            </section>
+        
+        </main>
+</body>
+</html>
